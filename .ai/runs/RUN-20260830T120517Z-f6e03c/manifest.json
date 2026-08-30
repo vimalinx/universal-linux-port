@@ -1,0 +1,87 @@
+{
+  "command": [
+    "python",
+    "scripts/run_closed_loop.py",
+    "--output",
+    "/home/vimalinx/Projects/VimalinxOS/All2Linux/artifacts/qualification-fixed"
+  ],
+  "created_at": "2026-08-30T12:05:17Z",
+  "cwd": "/tmp/all2linux-qualification.N9BZMr/universal-linux-port",
+  "exit_code": 0,
+  "experiment_id": "EXP-20260830T120255Z-a174e6",
+  "finished_at": "2026-08-30T12:05:25Z",
+  "git_after": {
+    "branch": "main",
+    "changed_paths": [
+      "?? .ai/",
+      "?? .github/",
+      "?? .gitignore",
+      "?? CHANGELOG.md",
+      "?? CONTRIBUTING.md",
+      "?? LICENSE",
+      "?? MANIFEST.sha256",
+      "?? README.md",
+      "?? RELEASE_NOTES.zh-CN.md",
+      "?? SECURITY.md",
+      "?? SKILL.md",
+      "?? assets/",
+      "?? examples/",
+      "?? references/",
+      "?? requirements-validation.txt",
+      "?? scripts/"
+    ],
+    "changed_paths_truncated": false,
+    "commit": null,
+    "dirty": true,
+    "root": "/home/vimalinx/Projects/VimalinxOS/All2Linux"
+  },
+  "git_before": {
+    "branch": "main",
+    "changed_paths": [
+      "?? .ai/",
+      "?? .github/",
+      "?? .gitignore",
+      "?? CHANGELOG.md",
+      "?? CONTRIBUTING.md",
+      "?? LICENSE",
+      "?? MANIFEST.sha256",
+      "?? README.md",
+      "?? RELEASE_NOTES.zh-CN.md",
+      "?? SECURITY.md",
+      "?? SKILL.md",
+      "?? assets/",
+      "?? examples/",
+      "?? references/",
+      "?? requirements-validation.txt",
+      "?? scripts/"
+    ],
+    "changed_paths_truncated": false,
+    "commit": null,
+    "dirty": true,
+    "root": "/home/vimalinx/Projects/VimalinxOS/All2Linux"
+  },
+  "id": "RUN-20260830T120517Z-f6e03c",
+  "kind": "run",
+  "schema_version": "1.0",
+  "session_id": "SES-20260830T115923Z-d334eb",
+  "started_at": "2026-08-30T12:05:17Z",
+  "status": "passed",
+  "stderr": {
+    "kind": "file",
+    "mtime_ns": 1788091517846026977,
+    "path": ".ai/runs/RUN-20260830T120517Z-f6e03c/stderr.log",
+    "scope": "project",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size_bytes": 0
+  },
+  "stdout": {
+    "kind": "file",
+    "mtime_ns": 1788091525313473653,
+    "path": ".ai/runs/RUN-20260830T120517Z-f6e03c/stdout.log",
+    "scope": "project",
+    "sha256": "d63802d0feddefa4befe270428453a02522f2e7dfa7d64c46fc3b4ade54ef404",
+    "size_bytes": 1758
+  },
+  "title": "fixed closed-loop qualification",
+  "updated_at": "2026-08-30T12:05:25Z"
+}

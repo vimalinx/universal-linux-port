@@ -1,0 +1,1928 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vimalinx.dev/schemas/hai-app/0.1/schema.json",
+  "title": "HAI-App 0.1 Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec",
+    "application",
+    "profiles",
+    "surfaces",
+    "capabilities",
+    "resourceTypes"
+  ],
+  "properties": {
+    "spec": {
+      "const": "hai-app/0.1"
+    },
+    "application": {
+      "$ref": "#/$defs/application"
+    },
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "core",
+          "interactive",
+          "transactional",
+          "async",
+          "streaming",
+          "realtime",
+          "extensible",
+          "collaborative",
+          "reviewable"
+        ]
+      },
+      "contains": {
+        "const": "core"
+      }
+    },
+    "surfaces": {
+      "$ref": "#/$defs/surfaces"
+    },
+    "interfaceContinuity": {
+      "$ref": "#/$defs/interfaceContinuity"
+    },
+    "surfaceSeparation": {
+      "$ref": "#/$defs/surfaceSeparation"
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/capability"
+      }
+    },
+    "resourceTypes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/resourceType"
+      }
+    },
+    "contexts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/context"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/taskType"
+      }
+    },
+    "transactions": {
+      "$ref": "#/$defs/transactions"
+    },
+    "streams": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/streamType"
+      }
+    },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/extension"
+      }
+    },
+    "dataPlane": {
+      "$ref": "#/$defs/dataPlane"
+    },
+    "review": {
+      "$ref": "#/$defs/review"
+    },
+    "performance": {
+      "$ref": "#/$defs/performance"
+    },
+    "linux": {
+      "$ref": "#/$defs/linux"
+    },
+    "security": {
+      "$ref": "#/$defs/security"
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profiles": {
+            "contains": {
+              "const": "interactive"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "contexts",
+          "events"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profiles": {
+            "contains": {
+              "const": "transactional"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "transactions"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profiles": {
+            "contains": {
+              "const": "async"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "tasks"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profiles": {
+            "contains": {
+              "const": "streaming"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "streams",
+          "dataPlane"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profiles": {
+            "contains": {
+              "const": "realtime"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "dataPlane"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profiles": {
+            "contains": {
+              "const": "extensible"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "extensions"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profiles": {
+            "contains": {
+              "const": "collaborative"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "contexts",
+          "events",
+          "transactions"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profiles": {
+            "contains": {
+              "const": "reviewable"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "review",
+          "performance"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "semanticId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9-]*)+$",
+      "maxLength": 160
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$"
+    },
+    "jsonSchema": {
+      "type": "object"
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "argv"
+      ],
+      "properties": {
+        "argv": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "cwd": {
+          "type": "string"
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "timeoutSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 86400
+        }
+      }
+    },
+    "application": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "version",
+        "summary",
+        "dataAuthority"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(\\.[a-zA-Z][a-zA-Z0-9]*){2,}$",
+          "maxLength": 180
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "version": {
+          "$ref": "#/$defs/semver"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "platform": {
+              "enum": [
+                "windows",
+                "macos",
+                "linux",
+                "web",
+                "other"
+              ]
+            },
+            "version": {
+              "type": "string"
+            },
+            "migrationMode": {
+              "enum": [
+                "port",
+                "rebuild",
+                "recover",
+                "reimplement",
+                "hybrid",
+                "modernize"
+              ]
+            }
+          }
+        },
+        "dataAuthority": {
+          "enum": [
+            "local",
+            "user-selected",
+            "hybrid",
+            "remote"
+          ]
+        },
+        "license": {
+          "type": "string"
+        },
+        "homepage": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "surfaces": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "human",
+        "agent"
+      ],
+      "properties": {
+        "human": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/humanSurface"
+          }
+        },
+        "agent": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/agentSurface"
+          }
+        },
+        "extension": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/extensionSurface"
+          }
+        }
+      }
+    },
+    "surfaceBase": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "entrypoint"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/semanticId"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "entrypoint": {
+          "$ref": "#/$defs/command"
+        },
+        "documentation": {
+          "type": "string"
+        },
+        "capabilities": {
+          "oneOf": [
+            {
+              "const": "all"
+            },
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/semanticId"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "humanSurface": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/surfaceBase"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "kind": {
+              "enum": [
+                "gui",
+                "tui",
+                "web",
+                "terminal"
+              ]
+            },
+            "entrypoint": true,
+            "documentation": true,
+            "capabilities": true,
+            "accessibility": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "keyboard": {
+                  "type": "boolean"
+                },
+                "semanticRoles": {
+                  "type": "boolean"
+                },
+                "screenReader": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unknown",
+                    "not-applicable"
+                  ]
+                }
+              }
+            },
+            "reviewCapture": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "agentSurface": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/surfaceBase"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "kind": {
+              "enum": [
+                "mcp",
+                "cli",
+                "dbus",
+                "http",
+                "library"
+              ]
+            },
+            "entrypoint": true,
+            "documentation": true,
+            "capabilities": true,
+            "structuredOutput": {
+              "type": "boolean"
+            },
+            "discovery": {
+              "$ref": "#/$defs/command"
+            },
+            "transport": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "extensionSurface": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/surfaceBase"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "kind": {
+              "enum": [
+                "native-plugin",
+                "wasm-component",
+                "script",
+                "other"
+              ]
+            },
+            "entrypoint": true,
+            "documentation": true,
+            "capabilities": true,
+            "interface": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "surfaceSeparation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "agentSurfaceIds",
+        "humanGuiAdditions",
+        "controlLocations",
+        "reviewLocations",
+        "approvalLocations",
+        "activation",
+        "idlePolicy",
+        "networkExposure",
+        "authorization"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "out-of-band",
+            "approved-integrated",
+            "new-application-integrated",
+            "not-applicable"
+          ]
+        },
+        "agentSurfaceIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/semanticId"
+          }
+        },
+        "humanGuiAdditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/humanGuiAddition"
+          }
+        },
+        "controlLocations": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "headless",
+              "cli",
+              "agent-host",
+              "separate-companion",
+              "service-api",
+              "human-gui"
+            ]
+          }
+        },
+        "reviewLocations": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "artifacts",
+              "cli",
+              "agent-host",
+              "separate-companion",
+              "human-gui"
+            ]
+          }
+        },
+        "approvalLocations": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "agent-host",
+              "cli",
+              "separate-companion",
+              "human-gui",
+              "not-required"
+            ]
+          }
+        },
+        "activation": {
+          "enum": [
+            "on-demand",
+            "host-managed",
+            "always-on"
+          ]
+        },
+        "idlePolicy": {
+          "enum": [
+            "dormant",
+            "minimal",
+            "application-defined"
+          ]
+        },
+        "networkExposure": {
+          "enum": [
+            "none",
+            "local-only",
+            "user-configured-remote"
+          ]
+        },
+        "authorization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "not-required",
+                "explicit"
+              ]
+            },
+            "reference": {
+              "type": "string",
+              "minLength": 1
+            },
+            "approvedBy": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "out-of-band"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "humanGuiAdditions": {
+                "maxItems": 0
+              },
+              "controlLocations": {
+                "not": {
+                  "contains": {
+                    "const": "human-gui"
+                  }
+                }
+              },
+              "reviewLocations": {
+                "not": {
+                  "contains": {
+                    "const": "human-gui"
+                  }
+                }
+              },
+              "approvalLocations": {
+                "not": {
+                  "contains": {
+                    "const": "human-gui"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "approved-integrated"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "humanGuiAdditions": {
+                "minItems": 1
+              },
+              "authorization": {
+                "required": [
+                  "status",
+                  "reference",
+                  "approvedBy",
+                  "scope"
+                ],
+                "properties": {
+                  "status": {
+                    "const": "explicit"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "humanGuiAddition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "description",
+        "authorizationReference"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/semanticId"
+        },
+        "kind": {
+          "enum": [
+            "menu-item",
+            "toolbar-control",
+            "panel",
+            "status-indicator",
+            "dialog",
+            "notification",
+            "other"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authorizationReference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "interfaceContinuity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "baseline",
+        "preserve",
+        "deviations",
+        "comparisons"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "preserve",
+            "platform-adapted",
+            "approved-redesign",
+            "new-application",
+            "not-applicable"
+          ]
+        },
+        "baseline": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "captured",
+                "documented",
+                "unavailable",
+                "not-applicable"
+              ]
+            },
+            "references": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "applicationVersion": {
+              "type": "string"
+            },
+            "environment": {
+              "type": "string"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "captured",
+                      "documented"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "references"
+                ],
+                "properties": {
+                  "references": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "unavailable",
+                      "not-applicable"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          ]
+        },
+        "preserve": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "visual-identity",
+              "information-architecture",
+              "spatial-layout",
+              "interaction-patterns",
+              "workflow-order",
+              "terminology",
+              "keyboard-shortcuts",
+              "window-behavior",
+              "data-presentation",
+              "feature-discoverability",
+              "interaction-density",
+              "accessibility-semantics",
+              "agent-ui-absence"
+            ]
+          }
+        },
+        "authorization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "not-required",
+                "explicit"
+              ]
+            },
+            "reference": {
+              "type": "string",
+              "minLength": 1
+            },
+            "approvedBy": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "deviations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/interfaceDeviation"
+          }
+        },
+        "comparisons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/interfaceComparison"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "approved-redesign"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "authorization"
+            ],
+            "properties": {
+              "authorization": {
+                "required": [
+                  "status",
+                  "reference",
+                  "approvedBy"
+                ],
+                "properties": {
+                  "status": {
+                    "const": "explicit"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "interfaceDeviation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "area",
+        "from",
+        "to",
+        "reason",
+        "justification",
+        "evidence"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/semanticId"
+        },
+        "area": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "enum": [
+            "platform-requirement",
+            "technical-impossibility",
+            "accessibility-fix",
+            "security-fix",
+            "bug-fix",
+            "legal-requirement",
+            "explicit-user-request"
+          ]
+        },
+        "justification": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approvedBy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "interfaceComparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "scenario",
+        "baseline",
+        "candidate",
+        "methods",
+        "result"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/semanticId"
+        },
+        "scenario": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate": {
+          "type": "string",
+          "minLength": 1
+        },
+        "methods": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "screenshot-side-by-side",
+              "pixel-diff",
+              "perceptual-diff",
+              "accessibility-tree",
+              "interaction-trace",
+              "shortcut-map",
+              "manual-review"
+            ]
+          }
+        },
+        "result": {
+          "enum": [
+            "pass",
+            "accepted-deviation",
+            "fail",
+            "pending"
+          ]
+        },
+        "report": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "title",
+        "summary",
+        "inputSchema",
+        "outputSchema",
+        "effects",
+        "safety",
+        "execution",
+        "bindings"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/semanticId"
+        },
+        "version": {
+          "$ref": "#/$defs/semver"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "inputSchema": {
+          "$ref": "#/$defs/jsonSchema"
+        },
+        "outputSchema": {
+          "$ref": "#/$defs/jsonSchema"
+        },
+        "effects": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "class",
+            "reads",
+            "writes"
+          ],
+          "properties": {
+            "class": {
+              "enum": [
+                "read",
+                "reversible-write",
+                "irreversible-write",
+                "external-effect"
+              ]
+            },
+            "reads": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "writes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "safety": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "risk",
+            "confirmation"
+          ],
+          "properties": {
+            "risk": {
+              "enum": [
+                "none",
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "confirmation": {
+              "enum": [
+                "never",
+                "contextual",
+                "always"
+              ]
+            },
+            "permissions": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            },
+            "redactions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "execution": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "idempotent",
+            "cancellable",
+            "batchable"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "immediate",
+                "task"
+              ]
+            },
+            "idempotent": {
+              "type": "boolean"
+            },
+            "cancellable": {
+              "type": "boolean"
+            },
+            "batchable": {
+              "type": "boolean"
+            },
+            "timeoutHintMs": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "transaction": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "undoable",
+            "previewable",
+            "groupable"
+          ],
+          "properties": {
+            "undoable": {
+              "type": "boolean"
+            },
+            "previewable": {
+              "type": "boolean"
+            },
+            "groupable": {
+              "type": "boolean"
+            },
+            "compensationCapability": {
+              "$ref": "#/$defs/semanticId"
+            }
+          }
+        },
+        "bindings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "human": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/semanticId"
+              }
+            },
+            "cli": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "command"
+              ],
+              "properties": {
+                "command": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "mcp": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "tool"
+              ],
+              "properties": {
+                "tool": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+                }
+              }
+            },
+            "dbus": {
+              "type": "object"
+            },
+            "native": {
+              "type": "object"
+            }
+          },
+          "minProperties": 1
+        },
+        "metadata": {
+          "type": "object"
+        }
+      }
+    },
+    "resourceType": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "uriTemplate",
+        "schema",
+        "mutable",
+        "revisioning",
+        "content"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/semanticId"
+        },
+        "uriTemplate": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9+.-]*://.+"
+        },
+        "schema": {
+          "$ref": "#/$defs/jsonSchema"
+        },
+        "mutable": {
+          "type": "boolean"
+        },
+        "revisioning": {
+          "enum": [
+            "none",
+            "monotonic-integer",
+            "etag",
+            "content-hash",
+            "vector",
+            "custom"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mediaTypes",
+            "delivery"
+          ],
+          "properties": {
+            "mediaTypes": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            },
+            "delivery": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "inline",
+                  "file",
+                  "resource-link",
+                  "fd",
+                  "mmap",
+                  "shared-memory",
+                  "stream",
+                  "gpu-handle",
+                  "remote-object"
+                ]
+              }
+            }
+          }
+        },
+        "retention": {
+          "type": "string"
+        },
+        "sensitive": {
+          "type": "boolean"
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "resourceType",
+        "summary"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/semanticId"
+        },
+        "resourceType": {
+          "$ref": "#/$defs/semanticId"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "sharedWithAgent": {
+          "type": "boolean"
+        },
+        "redactionPolicy": {
+          "type": "string"
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "summary",
+        "subjectResourceType",
+        "dataSchema",
+        "delivery"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/semanticId"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "subjectResourceType": {
+          "$ref": "#/$defs/semanticId"
+        },
+        "dataSchema": {
+          "$ref": "#/$defs/jsonSchema"
+        },
+        "delivery": {
+          "enum": [
+            "best-effort",
+            "at-least-once",
+            "durable-log"
+          ]
+        }
+      }
+    },
+    "taskType": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "startedBy",
+        "resourceType",
+        "states"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/semanticId"
+        },
+        "startedBy": {
+          "$ref": "#/$defs/semanticId"
+        },
+        "resourceType": {
+          "$ref": "#/$defs/semanticId"
+        },
+        "states": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "queued",
+              "running",
+              "paused",
+              "completed",
+              "failed",
+              "cancelled"
+            ]
+          }
+        },
+        "cancelCapability": {
+          "$ref": "#/$defs/semanticId"
+        },
+        "pauseCapability": {
+          "$ref": "#/$defs/semanticId"
+        },
+        "resumeCapability": {
+          "$ref": "#/$defs/semanticId"
+        }
+      }
+    },
+    "transactions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "receiptUriTemplate",
+        "revisionConflicts",
+        "retention"
+      ],
+      "properties": {
+        "receiptUriTemplate": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9+.-]*://.+"
+        },
+        "revisionConflicts": {
+          "enum": [
+            "reject-stale",
+            "merge",
+            "last-writer-wins",
+            "custom"
+          ]
+        },
+        "retention": {
+          "type": "string"
+        },
+        "grouping": {
+          "type": "boolean"
+        },
+        "historySurface": {
+          "type": "string"
+        }
+      }
+    },
+    "streamType": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "mediaType",
+        "ordering",
+        "backpressure",
+        "transports"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/semanticId"
+        },
+        "mediaType": {
+          "type": "string"
+        },
+        "ordering": {
+          "enum": [
+            "ordered",
+            "unordered"
+          ]
+        },
+        "backpressure": {
+          "enum": [
+            "required",
+            "supported",
+            "none"
+          ]
+        },
+        "chunking": {
+          "type": "string"
+        },
+        "transports": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "in-process",
+              "fd",
+              "pipe",
+              "unix-socket",
+              "shared-memory",
+              "file",
+              "http",
+              "websocket",
+              "gpu-handle",
+              "custom"
+            ]
+          }
+        }
+      }
+    },
+    "extension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "summary"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9-]*){2,}$"
+        },
+        "version": {
+          "$ref": "#/$defs/semver"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "schema": {
+          "type": "string"
+        },
+        "interface": {
+          "type": "string"
+        },
+        "runtime": {
+          "enum": [
+            "native",
+            "wasm-component",
+            "script",
+            "remote",
+            "other"
+          ]
+        },
+        "compatibility": {
+          "type": "string"
+        }
+      }
+    },
+    "dataPlane": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxInlineBytes",
+        "localTransports"
+      ],
+      "properties": {
+        "maxInlineBytes": {
+          "type": "integer",
+          "minimum": 1024
+        },
+        "localTransports": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "in-process",
+              "file",
+              "fd",
+              "mmap",
+              "shared-memory",
+              "pipe",
+              "unix-socket",
+              "gpu-handle"
+            ]
+          }
+        },
+        "remoteTransports": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "https",
+              "object-store",
+              "websocket",
+              "webrtc",
+              "custom"
+            ]
+          }
+        },
+        "zeroCopyPreferred": {
+          "type": "boolean"
+        },
+        "handleLifetime": {
+          "type": "string"
+        }
+      }
+    },
+    "reviewGenerator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "command",
+        "outputs",
+        "required"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/semanticId"
+        },
+        "kind": {
+          "enum": [
+            "semantic-snapshot",
+            "visual-snapshot",
+            "accessibility-snapshot",
+            "screenshot",
+            "gui-parity-report",
+            "capability-catalog",
+            "state-snapshot",
+            "test-report",
+            "benchmark-report",
+            "log-export",
+            "custom"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "command": {
+          "$ref": "#/$defs/command"
+        },
+        "outputs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "headless": {
+          "type": "boolean"
+        },
+        "sensitive": {
+          "type": "boolean"
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generators",
+        "auditBundle",
+        "evidencePaths",
+        "redactionPolicy"
+      ],
+      "properties": {
+        "generators": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/reviewGenerator"
+          }
+        },
+        "auditBundle": {
+          "$ref": "#/$defs/command"
+        },
+        "evidencePaths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "redactionPolicy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retention": {
+          "type": "string"
+        }
+      }
+    },
+    "performanceObjective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric",
+        "direction",
+        "priority",
+        "maxRegressionPercent"
+      ],
+      "properties": {
+        "metric": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]+$"
+        },
+        "direction": {
+          "enum": [
+            "lower",
+            "higher",
+            "target"
+          ]
+        },
+        "priority": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "maxRegressionPercent": {
+          "type": "number",
+          "minimum": 0
+        },
+        "target": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        }
+      }
+    },
+    "performance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "objectives",
+        "baseline",
+        "current",
+        "report"
+      ],
+      "properties": {
+        "objectives": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/performanceObjective"
+          }
+        },
+        "baseline": {
+          "type": "string"
+        },
+        "current": {
+          "type": "string"
+        },
+        "report": {
+          "type": "string"
+        },
+        "acceptedTradeoffs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "metric",
+              "reason",
+              "approvedBy"
+            ],
+            "properties": {
+              "metric": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "approvedBy": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "linux": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "desktopFile": {
+          "type": "string"
+        },
+        "appStream": {
+          "type": "string"
+        },
+        "packaging": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "native",
+              "flatpak",
+              "appimage",
+              "snap",
+              "container",
+              "source"
+            ]
+          }
+        },
+        "xdgCompliant": {
+          "type": "boolean"
+        },
+        "wayland": {
+          "enum": [
+            "native",
+            "xwayland",
+            "not-applicable",
+            "unknown"
+          ]
+        },
+        "portals": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "permissions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "sandbox": {
+          "type": "string"
+        },
+        "network": {
+          "enum": [
+            "none",
+            "optional",
+            "required",
+            "user-controlled"
+          ]
+        },
+        "secrets": {
+          "type": "string"
+        },
+        "threatModel": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

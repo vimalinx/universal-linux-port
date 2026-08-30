@@ -1,0 +1,41 @@
+{
+  "agent": "codex",
+  "created_at": "2026-08-30T11:59:23Z",
+  "evidence": [
+    {
+      "kind": "file",
+      "mode": "snapshot",
+      "mtime_ns": 1788091275104308890,
+      "origin": {
+        "mtime_ns": 1788084609357438261,
+        "path": "/home/vimalinx/Downloads/Universal-Linux-Port-v0.1.2-COMPLETE.zip",
+        "scope": "external",
+        "sha256": "de8ed556dc25540651b408809a36fb1c6e374efcbde7cac9c91b629e0adec5bb",
+        "size_bytes": 300821
+      },
+      "path": ".ai/evidence/snapshots/de/de8ed556dc25540651b408809a36fb1c6e374efcbde7cac9c91b629e0adec5bb/universal-linux-port-v0.1.2-COMPLETE.zip",
+      "role": "source-archive",
+      "scope": "project",
+      "sha256": "de8ed556dc25540651b408809a36fb1c6e374efcbde7cac9c91b629e0adec5bb",
+      "size_bytes": 300821
+    }
+  ],
+  "id": "SES-20260830T115923Z-d334eb",
+  "kind": "session",
+  "model": null,
+  "native_session_id": "01a05288-a907-7822-8f41-3bd55085e646",
+  "native_session_ref": "NAT-codex-438cdbea0f82d6f168e1",
+  "notes": [],
+  "objective": "Safely unpack the supplied complete archive into All2Linux, audit release contents and sensitive material, establish a clean Git repository, and make it ready for public hosting.",
+  "outcome": null,
+  "schema_version": "1.0",
+  "sensitivity": "internal",
+  "source_ids": [
+    "NAT-codex-438cdbea0f82d6f168e1"
+  ],
+  "status": "active",
+  "summary": null,
+  "tags": [],
+  "title": "Prepare Universal Linux Port v0.1.2 as an open-source Git repository",
+  "updated_at": "2026-08-30T12:01:15Z"
+}

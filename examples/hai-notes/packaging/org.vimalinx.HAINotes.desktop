@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=HAI Notes
+Comment=Human and AI co-native notes reference application
+Exec=hai-notes-gui
+Icon=accessories-text-editor
+Terminal=false
+Categories=Utility;TextEditor;
+Keywords=notes;AI;MCP;HAI-App;
+StartupNotify=true

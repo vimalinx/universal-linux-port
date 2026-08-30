@@ -1,0 +1,25 @@
+{
+  "schema": "hai-performance-plan/0.1",
+  "objectives": [
+    {
+      "metric": "startup.cold_ms",
+      "direction": "lower",
+      "priority": "high",
+      "maxRegressionPercent": 5,
+      "fixture": "fresh-profile"
+    },
+    {
+      "metric": "memory.idle_rss_mb",
+      "direction": "lower",
+      "priority": "high",
+      "maxRegressionPercent": 10,
+      "fixture": "one-document-open"
+    }
+  ],
+  "environmentControls": [
+    "release build",
+    "same hardware and power mode",
+    "record compiler and runtime versions",
+    "repeat enough samples for stable median"
+  ]
+}

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hai-notes-reference"
+version = "0.1.0"
+description = "Runnable HAI-App reference: one core shared by Tk GUI, CLI and MCP"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+authors = [{name = "Vimalinx"}]
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=2,<3"]
+dev = ["jsonschema>=4.20", "PyYAML>=6"]
+
+[project.scripts]
+hai-notes = "hai_notes.cli:main"
+hai-notes-mcp = "hai_notes.mcp_server:main"
+hai-notes-capture = "hai_notes.gui_capture:main"
+
+[project.gui-scripts]
+hai-notes-gui = "hai_notes.gui:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

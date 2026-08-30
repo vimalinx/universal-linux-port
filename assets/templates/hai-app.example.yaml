@@ -1,0 +1,258 @@
+{
+  "spec": "hai-app/0.1",
+  "application": {
+    "id": "org.example.MyApp",
+    "name": "My App",
+    "version": "0.1.0",
+    "summary": "A human and AI co-native Linux application.",
+    "dataAuthority": "local"
+  },
+  "profiles": [
+    "core",
+    "reviewable"
+  ],
+  "surfaces": {
+    "human": [
+      {
+        "id": "surface.gui",
+        "kind": "gui",
+        "entrypoint": {
+          "argv": [
+            "my-app",
+            "gui"
+          ]
+        },
+        "capabilities": "all",
+        "reviewCapture": "review.native-screenshot"
+      }
+    ],
+    "agent": [
+      {
+        "id": "surface.cli",
+        "kind": "cli",
+        "entrypoint": {
+          "argv": [
+            "my-app"
+          ]
+        },
+        "discovery": {
+          "argv": [
+            "my-app",
+            "capabilities",
+            "--json"
+          ]
+        },
+        "structuredOutput": true,
+        "capabilities": "all"
+      }
+    ]
+  },
+  "interfaceContinuity": {
+    "mode": "new-application",
+    "baseline": {
+      "status": "not-applicable",
+      "reason": "This template describes a new application. A real migration must replace this with preserve/platform-adapted and original GUI evidence."
+    },
+    "preserve": [],
+    "authorization": {
+      "status": "not-required"
+    },
+    "deviations": [],
+    "comparisons": [],
+    "notes": "For a port or rewrite of an existing GUI, preserve the original interface and provide parity evidence."
+  },
+  "surfaceSeparation": {
+    "mode": "out-of-band",
+    "agentSurfaceIds": [
+      "surface.cli"
+    ],
+    "humanGuiAdditions": [],
+    "controlLocations": [
+      "cli",
+      "agent-host"
+    ],
+    "reviewLocations": [
+      "artifacts",
+      "agent-host"
+    ],
+    "approvalLocations": [
+      "cli"
+    ],
+    "activation": "on-demand",
+    "idlePolicy": "dormant",
+    "networkExposure": "none",
+    "authorization": {
+      "status": "not-required"
+    },
+    "notes": "Agent controls, review exports and approvals remain outside the human GUI. The GUI contains no Agent-specific chrome."
+  },
+  "capabilities": [
+    {
+      "id": "app.status.get",
+      "version": "1.0.0",
+      "title": "Read application status",
+      "summary": "Return the current semantic status resource.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "uri",
+          "status"
+        ]
+      },
+      "effects": {
+        "class": "read",
+        "reads": [
+          "app.status"
+        ],
+        "writes": []
+      },
+      "safety": {
+        "risk": "none",
+        "confirmation": "never",
+        "permissions": []
+      },
+      "execution": {
+        "mode": "immediate",
+        "idempotent": true,
+        "cancellable": false,
+        "batchable": false
+      },
+      "bindings": {
+        "human": [
+          "gui.status"
+        ],
+        "cli": {
+          "command": "my-app status --json"
+        }
+      }
+    }
+  ],
+  "resourceTypes": [
+    {
+      "id": "app.status",
+      "uriTemplate": "my-app://status/current",
+      "schema": {
+        "type": "object",
+        "required": [
+          "uri",
+          "status"
+        ]
+      },
+      "mutable": false,
+      "revisioning": "none",
+      "content": {
+        "mediaTypes": [
+          "application/json"
+        ],
+        "delivery": [
+          "inline",
+          "resource-link"
+        ]
+      },
+      "retention": "application lifetime",
+      "sensitive": false
+    }
+  ],
+  "review": {
+    "generators": [
+      {
+        "id": "review.semantic",
+        "kind": "semantic-snapshot",
+        "description": "Export canonical state for headless review.",
+        "command": {
+          "argv": [
+            "my-app",
+            "review-snapshot",
+            "--json-output",
+            "review/snapshot.json"
+          ]
+        },
+        "outputs": [
+          "review/snapshot.json"
+        ],
+        "required": true,
+        "headless": true,
+        "sensitive": true
+      },
+      {
+        "id": "review.visual",
+        "kind": "visual-snapshot",
+        "description": "Render deterministic visual evidence from semantic state.",
+        "command": {
+          "argv": [
+            "my-app",
+            "review-snapshot",
+            "--visual-output",
+            "review/snapshot.svg"
+          ]
+        },
+        "outputs": [
+          "review/snapshot.svg"
+        ],
+        "required": true,
+        "headless": true,
+        "sensitive": false
+      },
+      {
+        "id": "review.native-screenshot",
+        "kind": "screenshot",
+        "description": "Capture the actual GUI when a desktop session is available.",
+        "command": {
+          "argv": [
+            "my-app",
+            "capture-gui",
+            "--output",
+            "review/gui-screenshot.png"
+          ]
+        },
+        "outputs": [
+          "review/gui-screenshot.png"
+        ],
+        "required": false,
+        "headless": false,
+        "sensitive": true
+      }
+    ],
+    "auditBundle": {
+      "argv": [
+        "my-app",
+        "review-bundle",
+        "--output",
+        "review-bundle"
+      ]
+    },
+    "evidencePaths": [
+      "review/",
+      "benchmarks/"
+    ],
+    "redactionPolicy": "Exclude credentials and private document contents by default."
+  },
+  "performance": {
+    "objectives": [
+      {
+        "metric": "startup.cold_ms",
+        "direction": "lower",
+        "priority": "high",
+        "maxRegressionPercent": 10,
+        "unit": "ms"
+      }
+    ],
+    "baseline": "benchmarks/baseline.json",
+    "current": "benchmarks/current.json",
+    "report": "review/performance-report.md",
+    "acceptedTradeoffs": []
+  },
+  "dataPlane": {
+    "maxInlineBytes": 65536,
+    "localTransports": [
+      "in-process",
+      "file"
+    ],
+    "zeroCopyPreferred": true,
+    "handleLifetime": "resource lifetime"
+  }
+}

@@ -1,0 +1,1111 @@
+{
+  "spec": "hai-app/0.1",
+  "application": {
+    "id": "org.vimalinx.HAINotes",
+    "name": "HAI Notes",
+    "version": "0.1.0",
+    "summary": "A runnable reference application whose Tk GUI, CLI and MCP server share one revisioned domain core.",
+    "dataAuthority": "local",
+    "license": "Apache-2.0"
+  },
+  "profiles": [
+    "core",
+    "interactive",
+    "transactional",
+    "collaborative",
+    "reviewable"
+  ],
+  "surfaces": {
+    "human": [
+      {
+        "id": "surface.gui",
+        "kind": "gui",
+        "entrypoint": {
+          "argv": [
+            "{python}",
+            "-m",
+            "hai_notes.gui",
+            "--state",
+            "runtime/state.json"
+          ]
+        },
+        "documentation": "README.md",
+        "capabilities": "all",
+        "accessibility": {
+          "keyboard": true,
+          "semanticRoles": true,
+          "screenReader": "partial"
+        },
+        "reviewCapture": "review.visual"
+      }
+    ],
+    "agent": [
+      {
+        "id": "surface.cli",
+        "kind": "cli",
+        "entrypoint": {
+          "argv": [
+            "{python}",
+            "-m",
+            "hai_notes.cli",
+            "--state",
+            "runtime/state.json"
+          ]
+        },
+        "documentation": "docs/AGENT.md",
+        "capabilities": "all",
+        "structuredOutput": true,
+        "discovery": {
+          "argv": [
+            "{python}",
+            "-m",
+            "hai_notes.cli",
+            "capabilities",
+            "--json"
+          ]
+        },
+        "transport": "process-stdio"
+      },
+      {
+        "id": "surface.mcp",
+        "kind": "mcp",
+        "entrypoint": {
+          "argv": [
+            "{python}",
+            "-m",
+            "hai_notes.mcp_server"
+          ],
+          "env": {
+            "HAI_NOTES_STATE": "{project}/runtime/state.json"
+          }
+        },
+        "documentation": "docs/AGENT.md",
+        "capabilities": "all",
+        "structuredOutput": true,
+        "transport": "stdio"
+      }
+    ]
+  },
+  "interfaceContinuity": {
+    "mode": "new-application",
+    "baseline": {
+      "status": "not-applicable",
+      "reason": "The bundled reference application was designed as a new example and has no pre-existing GUI baseline."
+    },
+    "preserve": [],
+    "authorization": {
+      "status": "not-required"
+    },
+    "deviations": [],
+    "comparisons": [],
+    "notes": "For a port or rewrite of an existing GUI, preserve the original interface and provide parity evidence."
+  },
+  "surfaceSeparation": {
+    "mode": "out-of-band",
+    "agentSurfaceIds": [
+      "surface.cli",
+      "surface.mcp"
+    ],
+    "humanGuiAdditions": [],
+    "controlLocations": [
+      "cli",
+      "agent-host"
+    ],
+    "reviewLocations": [
+      "artifacts",
+      "agent-host"
+    ],
+    "approvalLocations": [
+      "agent-host"
+    ],
+    "activation": "on-demand",
+    "idlePolicy": "dormant",
+    "networkExposure": "none",
+    "authorization": {
+      "status": "not-required"
+    },
+    "notes": "Agent controls, review exports and approvals remain outside the human GUI. The GUI contains no Agent-specific chrome."
+  },
+  "capabilities": [
+    {
+      "id": "note.list",
+      "version": "1.0.0",
+      "title": "List notes",
+      "summary": "List note resources with titles and revisions.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "uri",
+          "revision",
+          "items"
+        ]
+      },
+      "effects": {
+        "class": "read",
+        "reads": [
+          "note.collection"
+        ],
+        "writes": []
+      },
+      "safety": {
+        "risk": "none",
+        "confirmation": "never",
+        "permissions": []
+      },
+      "execution": {
+        "mode": "immediate",
+        "idempotent": true,
+        "cancellable": false,
+        "batchable": false
+      },
+      "bindings": {
+        "human": [
+          "gui.note-list"
+        ],
+        "cli": {
+          "command": "hai-notes list --json"
+        },
+        "mcp": {
+          "tool": "note_list"
+        }
+      }
+    },
+    {
+      "id": "note.get",
+      "version": "1.0.0",
+      "title": "Read note",
+      "summary": "Read a note resource and its current revision.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "noteId"
+        ],
+        "properties": {
+          "noteId": {
+            "type": "string"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "uri",
+          "id",
+          "title",
+          "body",
+          "revision"
+        ]
+      },
+      "effects": {
+        "class": "read",
+        "reads": [
+          "note.document"
+        ],
+        "writes": []
+      },
+      "safety": {
+        "risk": "none",
+        "confirmation": "never",
+        "permissions": []
+      },
+      "execution": {
+        "mode": "immediate",
+        "idempotent": true,
+        "cancellable": false,
+        "batchable": true
+      },
+      "bindings": {
+        "human": [
+          "gui.note-select"
+        ],
+        "cli": {
+          "command": "hai-notes get NOTE_ID --json"
+        },
+        "mcp": {
+          "tool": "note_get"
+        }
+      }
+    },
+    {
+      "id": "note.create",
+      "version": "1.0.0",
+      "title": "Create note",
+      "summary": "Create a local note and activate it.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "body": {
+            "type": "string"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "resource",
+          "receipt"
+        ]
+      },
+      "effects": {
+        "class": "reversible-write",
+        "reads": [
+          "note.collection",
+          "app.context"
+        ],
+        "writes": [
+          "note.collection",
+          "note.document",
+          "app.context",
+          "app.transaction"
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "confirmation": "never",
+        "permissions": [
+          "local-data-write"
+        ]
+      },
+      "execution": {
+        "mode": "immediate",
+        "idempotent": false,
+        "cancellable": false,
+        "batchable": true
+      },
+      "transaction": {
+        "undoable": true,
+        "previewable": false,
+        "groupable": true
+      },
+      "bindings": {
+        "human": [
+          "gui.note-new"
+        ],
+        "cli": {
+          "command": "hai-notes create --title TITLE --body BODY --json"
+        },
+        "mcp": {
+          "tool": "note_create"
+        }
+      }
+    },
+    {
+      "id": "note.update",
+      "version": "1.0.0",
+      "title": "Update note",
+      "summary": "Update a note only when the expected revision matches.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "noteId",
+          "expectedRevision"
+        ],
+        "properties": {
+          "noteId": {
+            "type": "string"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "body": {
+            "type": "string"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "resource",
+          "receipt"
+        ]
+      },
+      "effects": {
+        "class": "reversible-write",
+        "reads": [
+          "note.document"
+        ],
+        "writes": [
+          "note.document",
+          "note.collection",
+          "app.transaction"
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "confirmation": "never",
+        "permissions": [
+          "local-data-write"
+        ]
+      },
+      "execution": {
+        "mode": "immediate",
+        "idempotent": false,
+        "cancellable": false,
+        "batchable": true
+      },
+      "transaction": {
+        "undoable": true,
+        "previewable": false,
+        "groupable": true
+      },
+      "bindings": {
+        "human": [
+          "gui.note-save"
+        ],
+        "cli": {
+          "command": "hai-notes update NOTE_ID --expected-revision N --json"
+        },
+        "mcp": {
+          "tool": "note_update"
+        }
+      }
+    },
+    {
+      "id": "note.delete",
+      "version": "1.0.0",
+      "title": "Delete note",
+      "summary": "Delete one note revision and retain an undo receipt.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "noteId",
+          "expectedRevision"
+        ],
+        "properties": {
+          "noteId": {
+            "type": "string"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "deleted",
+          "receipt"
+        ]
+      },
+      "effects": {
+        "class": "reversible-write",
+        "reads": [
+          "note.document",
+          "app.context"
+        ],
+        "writes": [
+          "note.document",
+          "note.collection",
+          "app.context",
+          "app.transaction"
+        ]
+      },
+      "safety": {
+        "risk": "medium",
+        "confirmation": "contextual",
+        "permissions": [
+          "local-data-write"
+        ]
+      },
+      "execution": {
+        "mode": "immediate",
+        "idempotent": false,
+        "cancellable": false,
+        "batchable": true
+      },
+      "transaction": {
+        "undoable": true,
+        "previewable": true,
+        "groupable": true
+      },
+      "bindings": {
+        "human": [
+          "gui.note-delete"
+        ],
+        "cli": {
+          "command": "hai-notes delete NOTE_ID --expected-revision N --json"
+        },
+        "mcp": {
+          "tool": "note_delete"
+        }
+      }
+    },
+    {
+      "id": "context.get",
+      "version": "1.0.0",
+      "title": "Read shared context",
+      "summary": "Read the active note and shared context revision.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "uri",
+          "activeNote",
+          "revision"
+        ]
+      },
+      "effects": {
+        "class": "read",
+        "reads": [
+          "app.context"
+        ],
+        "writes": []
+      },
+      "safety": {
+        "risk": "none",
+        "confirmation": "never",
+        "permissions": []
+      },
+      "execution": {
+        "mode": "immediate",
+        "idempotent": true,
+        "cancellable": false,
+        "batchable": false
+      },
+      "bindings": {
+        "human": [
+          "gui.context-status"
+        ],
+        "cli": {
+          "command": "hai-notes context --json"
+        },
+        "mcp": {
+          "tool": "context_get"
+        }
+      }
+    },
+    {
+      "id": "context.activate",
+      "version": "1.0.0",
+      "title": "Activate note",
+      "summary": "Set or clear the explicit shared active-note context.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "noteId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "resource",
+          "receipt"
+        ]
+      },
+      "effects": {
+        "class": "reversible-write",
+        "reads": [
+          "app.context",
+          "note.document"
+        ],
+        "writes": [
+          "app.context",
+          "app.transaction"
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "confirmation": "never",
+        "permissions": []
+      },
+      "execution": {
+        "mode": "immediate",
+        "idempotent": false,
+        "cancellable": false,
+        "batchable": false
+      },
+      "transaction": {
+        "undoable": true,
+        "previewable": false,
+        "groupable": true
+      },
+      "bindings": {
+        "human": [
+          "gui.note-select"
+        ],
+        "cli": {
+          "command": "hai-notes activate [NOTE_ID] --json"
+        },
+        "mcp": {
+          "tool": "context_activate"
+        }
+      }
+    },
+    {
+      "id": "transaction.undo",
+      "version": "1.0.0",
+      "title": "Undo transaction",
+      "summary": "Undo a transaction if its affected resource has not diverged.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "transactionId"
+        ],
+        "properties": {
+          "transactionId": {
+            "type": "string"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "receipt"
+        ]
+      },
+      "effects": {
+        "class": "irreversible-write",
+        "reads": [
+          "app.transaction",
+          "note.document",
+          "app.context"
+        ],
+        "writes": [
+          "note.document",
+          "note.collection",
+          "app.context",
+          "app.transaction"
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "confirmation": "contextual",
+        "permissions": [
+          "local-data-write"
+        ]
+      },
+      "execution": {
+        "mode": "immediate",
+        "idempotent": false,
+        "cancellable": false,
+        "batchable": false
+      },
+      "transaction": {
+        "undoable": false,
+        "previewable": true,
+        "groupable": false
+      },
+      "bindings": {
+        "human": [
+          "gui.undo"
+        ],
+        "cli": {
+          "command": "hai-notes undo TRANSACTION_ID --json"
+        },
+        "mcp": {
+          "tool": "transaction_undo"
+        }
+      }
+    },
+    {
+      "id": "review.snapshot",
+      "version": "1.0.0",
+      "title": "Generate review snapshot",
+      "summary": "Write semantic JSON and a deterministic visual SVG for review.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jsonOutput": {
+            "type": "string"
+          },
+          "svgOutput": {
+            "type": "string"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "snapshot",
+          "visual",
+          "stateRevision"
+        ]
+      },
+      "effects": {
+        "class": "external-effect",
+        "reads": [
+          "note.collection",
+          "note.document",
+          "app.context",
+          "app.transaction"
+        ],
+        "writes": [
+          "file:review"
+        ]
+      },
+      "safety": {
+        "risk": "low",
+        "confirmation": "contextual",
+        "permissions": [
+          "review-file-write"
+        ],
+        "redactions": [
+          "note body contents are summarized by character count"
+        ]
+      },
+      "execution": {
+        "mode": "immediate",
+        "idempotent": true,
+        "cancellable": false,
+        "batchable": false
+      },
+      "transaction": {
+        "undoable": false,
+        "previewable": false,
+        "groupable": false
+      },
+      "bindings": {
+        "human": [],
+        "cli": {
+          "command": "hai-notes review-snapshot --json"
+        },
+        "mcp": {
+          "tool": "review_snapshot"
+        }
+      }
+    }
+  ],
+  "resourceTypes": [
+    {
+      "id": "note.collection",
+      "uriTemplate": "hai-notes://notes",
+      "schema": {
+        "type": "object",
+        "required": [
+          "uri",
+          "revision",
+          "items"
+        ]
+      },
+      "mutable": true,
+      "revisioning": "monotonic-integer",
+      "content": {
+        "mediaTypes": [
+          "application/json"
+        ],
+        "delivery": [
+          "inline",
+          "resource-link"
+        ]
+      },
+      "retention": "local application lifetime",
+      "sensitive": false
+    },
+    {
+      "id": "note.document",
+      "uriTemplate": "hai-notes://notes/{noteId}",
+      "schema": {
+        "type": "object",
+        "required": [
+          "uri",
+          "id",
+          "title",
+          "body",
+          "revision"
+        ]
+      },
+      "mutable": true,
+      "revisioning": "monotonic-integer",
+      "content": {
+        "mediaTypes": [
+          "application/json",
+          "text/plain"
+        ],
+        "delivery": [
+          "inline",
+          "resource-link",
+          "file"
+        ]
+      },
+      "retention": "until user deletion",
+      "sensitive": true
+    },
+    {
+      "id": "app.context",
+      "uriTemplate": "hai-notes://context/current",
+      "schema": {
+        "type": "object",
+        "required": [
+          "uri",
+          "activeNote",
+          "revision"
+        ]
+      },
+      "mutable": true,
+      "revisioning": "monotonic-integer",
+      "content": {
+        "mediaTypes": [
+          "application/json"
+        ],
+        "delivery": [
+          "inline",
+          "resource-link"
+        ]
+      },
+      "retention": "application workspace lifetime",
+      "sensitive": false
+    },
+    {
+      "id": "app.transaction",
+      "uriTemplate": "hai-notes://transactions/{transactionId}",
+      "schema": {
+        "type": "object",
+        "required": [
+          "id",
+          "uri",
+          "capability",
+          "actor",
+          "status",
+          "changedResources"
+        ]
+      },
+      "mutable": false,
+      "revisioning": "none",
+      "content": {
+        "mediaTypes": [
+          "application/json"
+        ],
+        "delivery": [
+          "inline",
+          "resource-link",
+          "file"
+        ]
+      },
+      "retention": "latest 200 in state plus append-only receipt log",
+      "sensitive": true
+    }
+  ],
+  "contexts": [
+    {
+      "id": "context.workspace",
+      "resourceType": "app.context",
+      "summary": "The note currently selected by the human or Agent.",
+      "sharedWithAgent": true,
+      "redactionPolicy": "Share the active resource URI; note content is read separately through its resource."
+    }
+  ],
+  "events": [
+    {
+      "id": "note.changed",
+      "summary": "A note resource was created, changed or deleted.",
+      "subjectResourceType": "note.document",
+      "dataSchema": {
+        "type": "object"
+      },
+      "delivery": "durable-log"
+    },
+    {
+      "id": "context.changed",
+      "summary": "The shared active-note context changed.",
+      "subjectResourceType": "app.context",
+      "dataSchema": {
+        "type": "object",
+        "properties": {
+          "activeNote": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "delivery": "durable-log"
+    },
+    {
+      "id": "transaction.completed",
+      "summary": "A capability transaction completed or was undone.",
+      "subjectResourceType": "app.transaction",
+      "dataSchema": {
+        "type": "object"
+      },
+      "delivery": "durable-log"
+    }
+  ],
+  "transactions": {
+    "receiptUriTemplate": "hai-notes://transactions/{transactionId}",
+    "revisionConflicts": "reject-stale",
+    "retention": "latest 200 receipts in state plus append-only JSONL",
+    "grouping": true,
+    "historySurface": "Existing GUI Undo command; detailed receipts remain in the external receipt log and Agent review outputs."
+  },
+  "dataPlane": {
+    "maxInlineBytes": 65536,
+    "localTransports": [
+      "in-process",
+      "file"
+    ],
+    "zeroCopyPreferred": true,
+    "handleLifetime": "resource or operation lifetime"
+  },
+  "review": {
+    "generators": [
+      {
+        "id": "review.capabilities",
+        "kind": "capability-catalog",
+        "description": "Export canonical capability and binding discovery.",
+        "command": {
+          "argv": [
+            "{python}",
+            "-m",
+            "hai_notes.cli",
+            "--state",
+            "runtime/state.json",
+            "capabilities",
+            "--json",
+            "--output",
+            "review/capabilities.json"
+          ],
+          "timeoutSeconds": 30
+        },
+        "outputs": [
+          "review/capabilities.json"
+        ],
+        "required": true,
+        "headless": true,
+        "sensitive": false
+      },
+      {
+        "id": "review.semantic",
+        "kind": "semantic-snapshot",
+        "description": "Export semantic state, resources, context and recent receipts.",
+        "command": {
+          "argv": [
+            "{python}",
+            "-m",
+            "hai_notes.cli",
+            "--state",
+            "runtime/state.json",
+            "review-snapshot",
+            "--json-output",
+            "review/snapshot.json",
+            "--svg-output",
+            "review/snapshot.svg",
+            "--json"
+          ],
+          "timeoutSeconds": 30
+        },
+        "outputs": [
+          "review/snapshot.json",
+          "review/snapshot.svg"
+        ],
+        "required": true,
+        "headless": true,
+        "sensitive": true
+      },
+      {
+        "id": "review.visual",
+        "kind": "visual-snapshot",
+        "description": "Deterministic visual render of the same semantic state, suitable for headless AI review.",
+        "command": {
+          "argv": [
+            "{python}",
+            "-m",
+            "hai_notes.cli",
+            "--state",
+            "runtime/state.json",
+            "review-snapshot",
+            "--json-output",
+            "review/snapshot.json",
+            "--svg-output",
+            "review/snapshot.svg",
+            "--json"
+          ],
+          "timeoutSeconds": 30
+        },
+        "outputs": [
+          "review/snapshot.svg"
+        ],
+        "required": true,
+        "headless": true,
+        "sensitive": false
+      },
+      {
+        "id": "review.native-screenshot",
+        "kind": "screenshot",
+        "description": "Launch the real Tk GUI and capture its window when an X11 display and scrot are available.",
+        "command": {
+          "argv": [
+            "{python}",
+            "-m",
+            "hai_notes.gui_capture",
+            "--state",
+            "runtime/state.json",
+            "--output",
+            "review/gui-screenshot.png",
+            "--delay-ms",
+            "500"
+          ],
+          "timeoutSeconds": 45
+        },
+        "outputs": [
+          "review/gui-screenshot.png",
+          "review/gui-screenshot.png.json"
+        ],
+        "required": false,
+        "headless": false,
+        "sensitive": true
+      },
+      {
+        "id": "review.tests",
+        "kind": "test-report",
+        "description": "Run core, CLI and optional in-memory MCP tests.",
+        "command": {
+          "argv": [
+            "{python}",
+            "-m",
+            "hai_notes.cli",
+            "--state",
+            "runtime/state.json",
+            "self-test",
+            "--output",
+            "review/test-report.json",
+            "--json"
+          ],
+          "timeoutSeconds": 120
+        },
+        "outputs": [
+          "review/test-report.json"
+        ],
+        "required": true,
+        "headless": true,
+        "sensitive": false
+      },
+      {
+        "id": "review.performance",
+        "kind": "benchmark-report",
+        "description": "Regenerate current measurements and compare with the checked-in baseline.",
+        "command": {
+          "argv": [
+            "{python}",
+            "-m",
+            "hai_notes.cli",
+            "--state",
+            "runtime/state.json",
+            "benchmark",
+            "--output",
+            "benchmarks/current.json",
+            "--iterations",
+            "15",
+            "--compare",
+            "benchmarks/baseline.json",
+            "--report",
+            "review/performance-report.md",
+            "--json"
+          ],
+          "timeoutSeconds": 120
+        },
+        "outputs": [
+          "benchmarks/current.json",
+          "review/performance-report.md",
+          "review/performance-report.json"
+        ],
+        "required": true,
+        "headless": true,
+        "sensitive": false
+      }
+    ],
+    "auditBundle": {
+      "argv": [
+        "{python}",
+        "-m",
+        "hai_notes.cli",
+        "--state",
+        "runtime/state.json",
+        "review-bundle",
+        "--output",
+        "review-bundle",
+        "--json"
+      ],
+      "timeoutSeconds": 180
+    },
+    "evidencePaths": [
+      "review",
+      "runtime/events.jsonl",
+      "runtime/receipts.jsonl",
+      "benchmarks",
+      "docs/AGENT.md",
+      "packaging/org.vimalinx.HAINotes.desktop"
+    ],
+    "redactionPolicy": "Semantic snapshots omit note body text and include only title, URI, revision and body character count. Reviewers must inspect private note bodies only through an authorized resource read.",
+    "retention": "User-controlled local files"
+  },
+  "performance": {
+    "objectives": [
+      {
+        "metric": "startup.core_init_ms",
+        "direction": "lower",
+        "priority": "high",
+        "maxRegressionPercent": 25,
+        "unit": "ms"
+      },
+      {
+        "metric": "operations.roundtrip_ms",
+        "direction": "lower",
+        "priority": "high",
+        "maxRegressionPercent": 25,
+        "unit": "ms"
+      },
+      {
+        "metric": "package.source_kb",
+        "direction": "lower",
+        "priority": "low",
+        "maxRegressionPercent": 100,
+        "unit": "KiB"
+      }
+    ],
+    "baseline": "benchmarks/baseline.json",
+    "current": "benchmarks/current.json",
+    "report": "review/performance-report.md",
+    "acceptedTradeoffs": []
+  },
+  "linux": {
+    "desktopFile": "packaging/org.vimalinx.HAINotes.desktop",
+    "packaging": [
+      "native",
+      "source"
+    ],
+    "xdgCompliant": true,
+    "wayland": "native",
+    "portals": []
+  },
+  "security": {
+    "permissions": [
+      "local application data directory",
+      "user-selected review output directory"
+    ],
+    "sandbox": "none in reference source run; package may add Flatpak sandbox",
+    "network": "none",
+    "secrets": "No secret storage",
+    "threatModel": "Local notes are sensitive; Agent reads and writes only through explicit capabilities/resources and revision checks."
+  },
+  "metadata": {
+    "canonicalControlSchema": "JSON Schema 2020-12",
+    "bulkDataPolicy": "resource handles beyond maxInlineBytes",
+    "referenceOnly": true
+  }
+}

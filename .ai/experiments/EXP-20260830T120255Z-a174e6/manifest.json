@@ -1,0 +1,56 @@
+{
+  "created_at": "2026-08-30T12:02:55Z",
+  "evidence": [
+    {
+      "kind": "directory",
+      "mode": "snapshot",
+      "mtime_ns": 1788091525313402354,
+      "path": "artifacts/qualification-fixed",
+      "role": "closed-loop-artifacts",
+      "scope": "project",
+      "size_bytes": 734,
+      "tree": {
+        "file_count": 14,
+        "limit": 20000,
+        "metadata_sha256": "abc7db80d1dc51e72f315ee3ebceda98ffc321066b92ad33308d7d0a871939d8",
+        "sample_paths": [
+          "capture-probe.json",
+          "closed-loop-report.json",
+          "closed-loop-report.md",
+          "example-transaction.txt",
+          "hai_notes_reference-0.1.0-py3-none-any.whl",
+          "reference-current-benchmark.json",
+          "reference-events.jsonl",
+          "reference-performance-report.json",
+          "reference-performance-report.md",
+          "reference-receipts.jsonl",
+          "reference-review-bundle.zip",
+          "reference-snapshot.json",
+          "reference-snapshot.svg",
+          "reference-test-report.json"
+        ],
+        "skipped_entries": 0,
+        "total_bytes": 103865,
+        "truncated": false
+      }
+    }
+  ],
+  "hypothesis": "The extracted source is intact, free of publishable secrets, and passes its closed-loop validation before public release.",
+  "id": "EXP-20260830T120255Z-a174e6",
+  "kind": "experiment",
+  "result": null,
+  "run_ids": [
+    "RUN-20260830T120315Z-000269",
+    "RUN-20260830T120329Z-840790",
+    "RUN-20260830T120329Z-9f226e",
+    "RUN-20260830T120517Z-d14a61",
+    "RUN-20260830T120517Z-f6e03c",
+    "RUN-20260830T120604Z-4040d5"
+  ],
+  "schema_version": "1.0",
+  "session_id": "SES-20260830T115923Z-d334eb",
+  "status": "active",
+  "tags": [],
+  "title": "Public repository qualification",
+  "updated_at": "2026-08-30T12:06:04Z"
+}

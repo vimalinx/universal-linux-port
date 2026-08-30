@@ -1,0 +1,27 @@
+# HAI-App Review Checklist
+
+- [ ] `hai-app.yaml` passes strict conformance validation.
+- [ ] Primary GUI workflows are usable without Agent tooling.
+- [ ] `interfaceContinuity` declares preservation mode and the original-interface baseline.
+- [ ] Original and rewritten GUI captures cover critical workspaces, states, dialogs and workflows.
+- [ ] Visual identity, information architecture, spatial layout, terminology, shortcuts, density and window behavior are preserved by default.
+- [ ] Every GUI deviation is minimal, permitted, documented, evidenced and explicitly approved when user-requested.
+- [ ] No GUI parity comparison remains `pending` or `fail`.
+- [ ] `surfaceSeparation.mode` is `out-of-band` unless visible Agent integration was explicitly authorized.
+- [ ] `humanGuiAdditions` is empty for the normal migration case.
+- [ ] Agent control, review and approval locations do not include `human-gui`.
+- [ ] The GUI contains no unsolicited Agent menu, button, chat panel, review control, status badge, actor label, notification stream or workflow rearrangement.
+- [ ] MCP/CLI and review exporters start on demand or are host-managed and impose no meaningful ordinary-use idle cost.
+- [ ] Core Agent workflows are discoverable through MCP or CLI.
+- [ ] GUI and Agent adapters invoke the same domain capabilities.
+- [ ] Mutable resources expose revisions and stale writes are rejected.
+- [ ] Meaningful writes emit receipts and events.
+- [ ] Undo or compensation behavior matches the manifest.
+- [ ] Semantic snapshot can be regenerated headlessly.
+- [ ] GUI screenshot, accessibility snapshot or visual render is generated externally without adding a GUI review button.
+- [ ] Review bundle contains current evidence and hashes.
+- [ ] Behavioral scenarios compare the original and rewritten application.
+- [ ] Baseline and current performance measurements use comparable fixtures.
+- [ ] Material regressions and compatibility-backed components are explicit.
+- [ ] Linux packaging launches GUI, CLI and MCP from the installed environment.
+- [ ] Secrets and private user data are redacted from review output.

@@ -1,0 +1,59 @@
+# Copy this section into hai-app.yaml as interfaceContinuity and replace every placeholder.
+interfaceContinuity:
+  mode: preserve
+  baseline:
+    status: captured
+    applicationVersion: "ORIGINAL_VERSION"
+    environment: "OS, window size, display scale, theme, locale, fixture"
+    references:
+      - review/original/main-workspace.png
+      - review/original/critical-dialog.png
+      - review/original/shortcuts.json
+  preserve:
+    - visual-identity
+    - information-architecture
+    - spatial-layout
+    - interaction-patterns
+    - workflow-order
+    - terminology
+    - keyboard-shortcuts
+    - window-behavior
+    - data-presentation
+    - feature-discoverability
+    - interaction-density
+    - accessibility-semantics
+    - agent-ui-absence
+  authorization:
+    status: not-required
+  deviations: []
+  comparisons:
+    - id: gui.main-workspace
+      scenario: "Open the standard fixture and enter the primary workspace"
+      baseline: review/original/main-workspace.png
+      candidate: review/linux/main-workspace.png
+      methods:
+        - screenshot-side-by-side
+        - interaction-trace
+      result: pending
+      report: review/gui-parity.md
+
+# Agent control/review/approval stays outside the original human GUI.
+surfaceSeparation:
+  mode: out-of-band
+  agentSurfaceIds:
+    - surface.cli
+    - surface.mcp
+  humanGuiAdditions: []
+  controlLocations:
+    - cli
+    - agent-host
+  reviewLocations:
+    - artifacts
+    - agent-host
+  approvalLocations:
+    - agent-host
+  activation: on-demand
+  idlePolicy: dormant
+  networkExposure: none
+  authorization:
+    status: not-required

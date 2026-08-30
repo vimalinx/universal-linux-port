@@ -1,0 +1,17 @@
+.venv/
+build/
+dist/
+dist-validation/
+.install-validation/
+*.egg-info/
+__pycache__/
+*.py[cod]
+runtime/
+review-bundle/
+review-bundle.zip
+review/capabilities.json
+review/snapshot.json
+review/snapshot.svg
+review/test-report.json
+review/gui-screenshot.png
+review/gui-screenshot.png.json

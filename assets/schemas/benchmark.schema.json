@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vimalinx.dev/schemas/hai-benchmark/0.1/schema.json",
+  "title": "HAI Benchmark Result 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "application", "environment", "metrics"],
+  "properties": {
+    "schema": {"const": "hai-benchmark/0.1"},
+    "application": {"type": "string"},
+    "version": {"type": "string"},
+    "generatedAt": {"type": "string"},
+    "environment": {"type": "object"},
+    "metrics": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value", "unit"],
+        "properties": {
+          "value": {"type": "number"},
+          "unit": {"type": "string"},
+          "samples": {"type": "array", "items": {"type": "number"}},
+          "notes": {"type": "string"}
+        }
+      }
+    }
+  }
+}

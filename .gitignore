@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and build output
+.venv/
+venv/
+build/
+dist/
+dist-validation/
+.install-validation/
+
+# Generated validation and runtime artifacts
+artifacts/
+runtime/
+review/
+review-bundle/
+review-bundle.zip
+.ai/evidence/
+
+# Editors and operating systems
+.idea/
+.vscode/
+*~
+.DS_Store
