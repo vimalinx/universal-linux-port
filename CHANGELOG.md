@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Detect the optional MCP v2 SDK by its required API surface so an installed, incompatible v1 package is reported as unavailable instead of failing the reference suite.
+- Install the reference wheel's declared build requirements as part of validation, including on clean Python 3.12 and 3.13 runners.
+
 ## 0.1.2 — 2026-08-30
 
 - Upgraded the original human GUI from a fidelity preference to a sealed surface: the normal migration target contains no Agent-specific menus, buttons, panels, badges, status indicators, dialogs, notifications, or review controls.
