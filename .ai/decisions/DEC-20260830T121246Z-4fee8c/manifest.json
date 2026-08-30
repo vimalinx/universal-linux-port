@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-08-30T12:12:46Z",
+  "decision": "Use the canonical Skill name universal-linux-port for the public repository, preserve the original v0.1.2 source at its tag, keep post-release compatibility fixes on main, and publish validation bundles as release assets rather than duplicate Git history.",
+  "id": "DEC-20260830T121246Z-4fee8c",
+  "kind": "decision",
+  "rationale": "EXP-20260830T120255Z-a174e6 contains the archive checks, secret scans, local closed-loop runs, failing-then-passing CI evidence, and public release verification.",
+  "schema_version": "1.0",
+  "source_ids": [
+    "EXP-20260830T120255Z-a174e6"
+  ],
+  "status": "accepted",
+  "supersedes": null,
+  "title": "Publish as vimalinx/universal-linux-port",
+  "updated_at": "2026-08-30T12:12:46Z"
+}

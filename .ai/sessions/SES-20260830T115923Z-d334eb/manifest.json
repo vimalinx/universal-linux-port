@@ -20,6 +20,7 @@
       "size_bytes": 300821
     }
   ],
+  "finished_at": "2026-08-30T12:12:46Z",
   "id": "SES-20260830T115923Z-d334eb",
   "kind": "session",
   "model": null,
@@ -27,15 +28,15 @@
   "native_session_ref": "NAT-codex-438cdbea0f82d6f168e1",
   "notes": [],
   "objective": "Safely unpack the supplied complete archive into All2Linux, audit release contents and sensitive material, establish a clean Git repository, and make it ready for public hosting.",
-  "outcome": null,
+  "outcome": "success",
   "schema_version": "1.0",
   "sensitivity": "internal",
   "source_ids": [
     "NAT-codex-438cdbea0f82d6f168e1"
   ],
-  "status": "active",
-  "summary": null,
+  "status": "finished",
+  "summary": "Safely extracted the v0.1.2 source, preserved release provenance, added public-repository governance and CI, fixed MCP SDK detection and clean-runner build dependencies, created and pushed the public GitHub repository, published verified v0.1.2 assets, and confirmed anonymous access.",
   "tags": [],
   "title": "Prepare Universal Linux Port v0.1.2 as an open-source Git repository",
-  "updated_at": "2026-08-30T12:01:15Z"
+  "updated_at": "2026-08-30T12:12:46Z"
 }

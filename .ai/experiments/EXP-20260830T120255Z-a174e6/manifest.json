@@ -68,10 +68,12 @@
       }
     }
   ],
+  "finished_at": "2026-08-30T12:12:46Z",
   "hypothesis": "The extracted source is intact, free of publishable secrets, and passes its closed-loop validation before public release.",
   "id": "EXP-20260830T120255Z-a174e6",
   "kind": "experiment",
-  "result": null,
+  "outcome": "passed",
+  "result": "Source manifest and gitleaks scans passed; the final closed loop passed locally; GitHub Actions run 33310790298 passed on Python 3.11, 3.12, and 3.13; the public v0.1.2 release and anonymous repository access were verified.",
   "run_ids": [
     "RUN-20260830T120315Z-000269",
     "RUN-20260830T120329Z-840790",
@@ -81,12 +83,16 @@
     "RUN-20260830T120604Z-4040d5",
     "RUN-20260830T120738Z-978031",
     "RUN-20260830T120921Z-de9721",
-    "RUN-20260830T121041Z-6e8b74"
+    "RUN-20260830T121041Z-6e8b74",
+    "RUN-20260830T121133Z-da5f9c",
+    "RUN-20260830T121213Z-c38040",
+    "RUN-20260830T121214Z-e738d4",
+    "RUN-20260830T121215Z-ee2f5a"
   ],
   "schema_version": "1.0",
   "session_id": "SES-20260830T115923Z-d334eb",
-  "status": "active",
+  "status": "finished",
   "tags": [],
   "title": "Public repository qualification",
-  "updated_at": "2026-08-30T12:10:41Z"
+  "updated_at": "2026-08-30T12:12:46Z"
 }

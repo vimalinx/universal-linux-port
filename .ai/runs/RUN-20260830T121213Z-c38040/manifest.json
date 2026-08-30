@@ -1,0 +1,66 @@
+{
+  "command": [
+    "gh",
+    "release",
+    "view",
+    "v0.1.2",
+    "--repo",
+    "vimalinx/universal-linux-port",
+    "--json",
+    "url,isDraft,isPrerelease,tagName,targetCommitish,assets"
+  ],
+  "created_at": "2026-08-30T12:12:13Z",
+  "cwd": "/home/vimalinx/Projects/VimalinxOS/All2Linux",
+  "exit_code": 0,
+  "experiment_id": "EXP-20260830T120255Z-a174e6",
+  "finished_at": "2026-08-30T12:12:14Z",
+  "git_after": {
+    "branch": "main",
+    "changed_paths": [
+      "M .ai/experiments/EXP-20260830T120255Z-a174e6/manifest.json",
+      " M .ai/ledger.jsonl",
+      "?? .ai/runs/RUN-20260830T121133Z-da5f9c/",
+      "?? .ai/runs/RUN-20260830T121213Z-c38040/"
+    ],
+    "changed_paths_truncated": false,
+    "commit": "b9806d59943afa1104acc18590d6f2329d5a8053",
+    "dirty": true,
+    "root": "/home/vimalinx/Projects/VimalinxOS/All2Linux"
+  },
+  "git_before": {
+    "branch": "main",
+    "changed_paths": [
+      "M .ai/experiments/EXP-20260830T120255Z-a174e6/manifest.json",
+      " M .ai/ledger.jsonl",
+      "?? .ai/runs/RUN-20260830T121133Z-da5f9c/"
+    ],
+    "changed_paths_truncated": false,
+    "commit": "b9806d59943afa1104acc18590d6f2329d5a8053",
+    "dirty": true,
+    "root": "/home/vimalinx/Projects/VimalinxOS/All2Linux"
+  },
+  "id": "RUN-20260830T121213Z-c38040",
+  "kind": "run",
+  "schema_version": "1.0",
+  "session_id": "SES-20260830T115923Z-d334eb",
+  "started_at": "2026-08-30T12:12:13Z",
+  "status": "passed",
+  "stderr": {
+    "kind": "file",
+    "mtime_ns": 1788091933382779325,
+    "path": ".ai/runs/RUN-20260830T121213Z-c38040/stderr.log",
+    "scope": "project",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size_bytes": 0
+  },
+  "stdout": {
+    "kind": "file",
+    "mtime_ns": 1788091934162767601,
+    "path": ".ai/runs/RUN-20260830T121213Z-c38040/stdout.log",
+    "scope": "project",
+    "sha256": "1b8461eaacb07219ef2741dbb347208870816442afd37386d6ea5b31f7000935",
+    "size_bytes": 2880
+  },
+  "title": "public GitHub release verification",
+  "updated_at": "2026-08-30T12:12:14Z"
+}
