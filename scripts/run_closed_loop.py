@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib
 import importlib.util
 import json
 import os
@@ -144,6 +145,18 @@ def parse_json_output(step: dict[str, Any]) -> Any:
         return None
 
 
+def mcp_v2_api_available() -> bool:
+    """Detect the optional SDK by API shape, not only by package name."""
+    if importlib.util.find_spec("mcp") is None:
+        return False
+    try:
+        module = importlib.import_module("mcp")
+        server = importlib.import_module("mcp.server")
+    except ImportError:
+        return False
+    return hasattr(module, "Client") and hasattr(server, "MCPServer")
+
+
 def copy_reference(source: Path, destination: Path) -> None:
     def ignore(directory: str, names: list[str]) -> set[str]:
         ignored = {name for name in names if name in {".venv", "__pycache__", ".pytest_cache", "runtime", "review"}}
@@ -175,7 +188,7 @@ def markdown_report(report: dict[str, Any]) -> str:
         for item in report["limitations"]:
             lines.append(f"- {item}")
     if report.get("artifacts"):
-        lines.extend(["", "## Artifacts", "", "| File | SHA-256 |", "| --- | --- |"]) 
+        lines.extend(["", "## Artifacts", "", "| File | SHA-256 |", "| --- | --- |"])
         for item in report["artifacts"]:
             lines.append(f"| `{item['path']}` | `{item['sha256']}` |")
     return "\n".join(lines) + "\n"
@@ -497,7 +510,7 @@ def main() -> int:
             parse_json_output(bundle)
 
         # The official SDK is optional for the source-only reference application.
-        if importlib.util.find_spec("mcp") is not None:
+        if mcp_v2_api_available():
             mcp_live = run_command_step(
                 "mcp.live.in-memory",
                 [sys.executable, "-m", "unittest", "tests.test_mcp_optional", "-v"],
@@ -507,10 +520,10 @@ def main() -> int:
         else:
             mcp_live = skipped(
                 "mcp.live.in-memory",
-                "Official MCP Python SDK v2 is not installed in this execution environment; static surface parity was verified.",
+                "Official MCP Python SDK v2 API is unavailable in this execution environment; static surface parity was verified.",
                 mandatory=args.require_mcp,
             )
-            limitations.append("Live MCP transport was not exercised locally because the optional `mcp>=2,<3` package was unavailable.")
+            limitations.append("Live MCP transport was not exercised locally because the optional `mcp>=2,<3` API was unavailable or incompatible.")
         steps.append(mcp_live)
 
         copies = {

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import importlib
 import importlib.util
 import json
 import os
@@ -9,7 +10,19 @@ import unittest
 from pathlib import Path
 
 
-@unittest.skipUnless(importlib.util.find_spec("mcp"), "optional MCP SDK v2 is not installed")
+def mcp_v2_api_available() -> bool:
+    """Return true only for the optional SDK generation this example targets."""
+    if importlib.util.find_spec("mcp") is None:
+        return False
+    try:
+        module = importlib.import_module("mcp")
+        server = importlib.import_module("mcp.server")
+    except ImportError:
+        return False
+    return hasattr(module, "Client") and hasattr(server, "MCPServer")
+
+
+@unittest.skipUnless(mcp_v2_api_available(), "optional MCP SDK v2 API is not installed")
 class MCPIntegrationTests(unittest.TestCase):
     def test_in_memory_client_discovers_calls_and_reads(self) -> None:
         async def scenario() -> None:
